@@ -1,20 +1,9 @@
 import Image from "next/image";
-import { ArrowRight, CheckCircle2, MapPin, TrendingUp } from "lucide-react";
+import { ArrowRight, CheckCircle2, MapPin } from "lucide-react";
 
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/config/site";
-
-/* Uśredniona ekspozycja banera przy drodze wojewódzkiej — dane poglądowe. */
-const EXPOSURE = [
-  { label: "Pn", value: 62 },
-  { label: "Wt", value: 71 },
-  { label: "Śr", value: 68 },
-  { label: "Cz", value: 83 },
-  { label: "Pt", value: 100 },
-  { label: "So", value: 91 },
-  { label: "Nd", value: 54 },
-];
 
 const STATS = [
   { value: "1 200+", label: "zrealizowanych zleceń" },
@@ -91,7 +80,7 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Kolumna wizualna — żaba jako znak rozpoznawczy + dane zlecenia */}
+          {/* Kolumna wizualna — żaba jako znak rozpoznawczy marki */}
           <div className="lg:col-span-6">
             <div className="relative mx-auto max-w-xl lg:ml-auto lg:mr-0">
               {/* Poświata pod zdjęciem */}
@@ -107,8 +96,13 @@ export function Hero() {
                   width={1673}
                   height={1017}
                   priority
-                  sizes="(min-width: 1024px) 40rem, 100vw"
-                  className="h-[19rem] w-full object-cover object-[42%_45%] sm:h-[23rem]"
+                  /* Kadr jest niemal kwadratowy, a zdjęcie to panorama 1,645:1.
+                     Przy object-cover o rozmiarze źródła decyduje WYSOKOŚĆ
+                     kadru, nie szerokość — stąd wartości większe niż 100vw.
+                     Trzy progi odpowiadają h-[21rem] / sm:h-[26rem] / lg:h-[30rem]:
+                     336×1,645≈553 px, 416×1,645≈684 px, 480×1,645≈790 px. */
+                  sizes="(min-width: 1024px) 50rem, (min-width: 640px) 43rem, 35rem"
+                  className="h-[21rem] w-full object-cover object-[42%_45%] sm:h-[26rem] lg:h-[30rem]"
                 />
 
                 {/* Wygaszenie dołu, żeby zdjęcie wtapiało się w sekcję */}
@@ -125,45 +119,6 @@ export function Hero() {
                   </span>
                   Radom i okolice
                 </div>
-              </div>
-
-              {/* Karta danych zachodząca na zdjęcie */}
-              <div className="relative z-10 -mt-10 ml-4 mr-4 rounded-2xl border border-white/10 bg-forest-900/90 p-5 shadow-lift backdrop-blur-xl sm:ml-8 sm:mr-0">
-                <div className="flex items-baseline justify-between gap-4">
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-forest-400">
-                      Karta zlecenia
-                    </p>
-                    <p className="mt-1 font-heading text-base font-bold text-white">
-                      Baner 400 × 150 cm · 510 g
-                    </p>
-                  </div>
-                  <p className="flex shrink-0 items-center gap-1 text-xs font-bold text-primary">
-                    <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />2 400 osób
-                  </p>
-                </div>
-
-                <div className="mt-4 flex h-16 items-end gap-1.5">
-                  {EXPOSURE.map((day, index) => (
-                    <div key={day.label} className="flex flex-1 flex-col items-center gap-1.5">
-                      <div
-                        className={`w-full origin-bottom animate-grow-bar rounded-t-[3px] ${
-                          day.value === 100 ? "bg-primary" : "bg-primary/30"
-                        }`}
-                        style={{
-                          height: `${day.value}%`,
-                          animationDelay: `${index * 70}ms`,
-                        }}
-                      />
-                      <span className="text-[10px] font-medium text-forest-400">
-                        {day.label}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-                <p className="mt-3 border-t border-white/10 pt-3 text-xs text-forest-400">
-                  Szacowana dzienna ekspozycja przy drodze wojewódzkiej
-                </p>
               </div>
             </div>
           </div>

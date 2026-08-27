@@ -107,20 +107,19 @@ const config: Config = {
           950: "#080D1A",
         },
       },
+
       boxShadow: {
         card: "0 1px 2px 0 rgb(16 26 14 / 0.04), 0 8px 24px -8px rgb(16 26 14 / 0.10)",
         lift: "0 24px 48px -20px rgb(8 15 7 / 0.35)",
         glow: "0 18px 40px -14px rgb(58 250 0 / 0.45)",
       },
+
       keyframes: {
         "fade-up": {
           from: { opacity: "0", transform: "translateY(12px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
-        "grow-bar": {
-          from: { transform: "scaleY(0.15)" },
-          to: { transform: "scaleY(1)" },
-        },
+
         /* Skok żaby — odpalany przy każdej odpowiedzi w pomocniku. */
         hop: {
           "0%, 100%": { transform: "translateY(0) scaleY(1)" },
@@ -129,14 +128,15 @@ const config: Config = {
           "72%": { transform: "translateY(0) scaleY(0.97)" },
           "86%": { transform: "translateY(-5%) scaleY(1)" },
         },
+
         bob: {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-4%)" },
         },
       },
+
       animation: {
         "fade-up": "fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both",
-        "grow-bar": "grow-bar 0.9s cubic-bezier(0.16, 1, 0.3, 1) both",
         hop: "hop 0.75s cubic-bezier(0.34, 1.3, 0.64, 1)",
         bob: "bob 3.5s ease-in-out infinite",
       },
