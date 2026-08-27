@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading tracking-tight;
+  }
+
+  /**
+   * Outline zamiast ring-a: działa tak samo dobrze na białych
+   * i na ciemnych sekcjach (ring-offset wymagałby koloru tła).
+   */
+  :focus-visible {
+    outline: 2px solid theme("colors.primary.DEFAULT");
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    @apply bg-primary text-ink-900;
+  }
+}
+
+@layer utilities {
+  /* Siatka techniczna — buduje „inżynieryjny” charakter sekcji z danymi. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(30 41 59 / 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(30 41 59 / 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Wygaszenie siatki ku dołowi, żeby nie kończyła się twardą krawędzią. */
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+  }
+
+  .mask-fade-r {
+    -webkit-mask-image: linear-gradient(to right, black 55%, transparent 100%);
+    mask-image: linear-gradient(to right, black 55%, transparent 100%);
+  }
+}
+
+@layer utilities {
+  /* Pixel art nie może być wygładzany przy skalowaniu w górę. */
+  .pixelated {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+}
