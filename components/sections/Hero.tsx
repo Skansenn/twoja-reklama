@@ -6,7 +6,6 @@ import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/config/site";
 
 const STATS = [
-  { value: "1 200+", label: "zrealizowanych zleceń" },
   { value: "48 h", label: "druk w trybie ekspres" },
   { value: "5 lat", label: "gwarancji na kasetony" },
   { value: "100%", label: "montaż własną ekipą" },
@@ -125,7 +124,7 @@ export function Hero() {
         </div>
 
         {/* Pasek liczb */}
-        <dl className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:mt-24 lg:grid-cols-4">
+        <dl className="mt-20 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-3 md:mt-24">
           {STATS.map((stat) => (
             <div key={stat.label} className="bg-forest-950 px-6 py-7 text-center">
               <dt className="sr-only">{stat.label}</dt>

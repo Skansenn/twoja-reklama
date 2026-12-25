@@ -33,7 +33,7 @@ export function Logo({
     >
       <Image
         src="/logo.png"
-        alt={`${siteConfig.name} ${siteConfig.city}, ${siteConfig.contact.street}`}
+        alt={`${siteConfig.name} ${siteConfig.city}`}
         width={444}
         height={131}
         priority={priority}

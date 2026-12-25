@@ -8,11 +8,10 @@ import { Konfigurator } from "@/components/sections/Konfigurator";
 import { PainPoints } from "@/components/sections/PainPoints";
 import { Pricing } from "@/components/sections/Pricing";
 import { Solution } from "@/components/sections/Solution";
-import { Testimonials } from "@/components/sections/Testimonials";
 
 /**
  * Rytm sekcji (tło): DŻUNGLA → biel → szałwia → biel → ZIELEŃ Z LOGO →
- * szałwia → biel (pomocnik) → dżungla → biel → szałwia → biel → stopka dżungla.
+ * szałwia → biel (pomocnik + o firmie) → szałwia → biel → stopka dżungla.
  * CTA powtórzone trzy razy: Hero, CtaBanner (po Features) i Contact.
  */
 export default function HomePage() {
@@ -25,7 +24,6 @@ export default function HomePage() {
       <CtaBanner />
       <Pricing />
       <Konfigurator />
-      <Testimonials />
       <About />
       <FAQ />
       <Contact />

@@ -15,6 +15,7 @@ import {
 
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { siteConfig } from "@/config/site";
 
 type Cel = "lokal" | "pojazd" | "event" | "druk";
 type Trwalosc = "sezon" | "stale";
@@ -441,7 +442,7 @@ export function Konfigurator() {
                       <Wrench className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                       {montaz === "tak"
                         ? "Do powyższego doliczamy montaż od 180 zł za godzinę pracy ekipy, a przy pracy na wysokości podnośnik od 550 zł za dzień."
-                        : "Bez montażu — odbierzesz osobiście przy ul. Okulickiego 32 albo wyślemy kurierem."}
+                        : `Bez montażu — odbierzesz osobiście przy ${siteConfig.contact.streetLocative} albo wyślemy kurierem.`}
                     </p>
                   )}
 

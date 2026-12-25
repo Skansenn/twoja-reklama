@@ -8,7 +8,7 @@ const FACTS = [
   {
     icon: Building2,
     value: "Radom",
-    label: "Pracownia i biuro przy ul. Okulickiego 32",
+    label: `Siedziba przy ${siteConfig.contact.streetLocative}`,
   },
   {
     icon: Radius,
@@ -29,7 +29,8 @@ const FACTS = [
 
 export function About() {
   return (
-    <section id="o-nas" className="scroll-mt-24 bg-white py-20 md:py-28">
+    /* Bez górnego odstępu: nad sekcją jest biały pomocnik, który ma już swój. */
+    <section id="o-nas" className="scroll-mt-28 bg-white pb-20 md:pb-28">
       <Container>
         <div className="overflow-hidden rounded-2xl border border-ink-200 bg-forest-50">
           <div className="grid gap-12 p-8 sm:p-12 lg:grid-cols-12 lg:gap-16 lg:p-16">
@@ -48,10 +49,10 @@ export function About() {
 
               <div className="mt-7 space-y-5 text-base leading-relaxed text-ink-600">
                 <p>
-                  Jesteśmy agencją reklamową z Radomia. Pracujemy na miejscu przy ulicy
-                  Okulickiego 32 — tam stoi ploter, spawarka do banerów i stół montażowy, i tam
-                  powstaje każde zlecenie, które przyjmujemy. Nie pośredniczymy w druku i nie
-                  odsyłamy klientów do zaprzyjaźnionej firmy.
+                  Jesteśmy agencją reklamową z Radomia, znajdziesz nas przy{" "}
+                  {siteConfig.contact.streetLocative}. Mamy własny ploter, spawarkę do banerów i
+                  stół montażowy, więc każde zlecenie, które przyjmujemy, powstaje u nas. Nie
+                  pośredniczymy w druku i nie odsyłamy klientów do zaprzyjaźnionej firmy.
                 </p>
                 <p>
                   Zaczynamy od pytania, kto ma zobaczyć Twoją reklamę i z jakiej odległości.
